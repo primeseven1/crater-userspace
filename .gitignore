@@ -1,0 +1,14 @@
+crater/
+__pycache__/
+
+/tools/testing/
+
+/tools/limine/LICENSE
+/tools/limine/BOOTIA32.EFI
+/tools/limine/BOOTX64.EFI
+/tools/limine/limine
+/tools/limine/limine-bios-cd.bin
+/tools/limine/limine-bios.sys
+/tools/limine/limine-uefi-cd.bin
+
+/root/sbin/init
