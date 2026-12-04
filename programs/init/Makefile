@@ -1,4 +1,4 @@
 OUTPUT := ../../root/sbin/init
 
-$(OUTPUT): init.S
-	clang $< -o $@ -nostdlib -static
+$(OUTPUT): start.S main.c util.c
+	clang -g start.S main.c util.c -o $@ -nostdlib -fno-stack-protector -static -Wall -Wextra
