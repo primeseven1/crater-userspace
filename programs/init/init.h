@@ -2,6 +2,8 @@
 
 #include "errno.h"
 
+typedef __INT8_TYPE__ int8_t;
+typedef __UINT8_TYPE__ uint8_t;
 typedef __INT32_TYPE__ int32_t;
 typedef __UINT32_TYPE__ uint32_t;
 typedef __INT64_TYPE__ int64_t;
@@ -23,3 +25,5 @@ long write(int fd, const void* buf, size_t len);
 size_t strlen(const char* str);
 int _strtoull(const char* str, unsigned int base, unsigned long long* res);
 int _strtoll(const char* str, unsigned int base, long long* res);
+
+int ulltostr(char* dest, unsigned long long x, unsigned int base, size_t dsize);

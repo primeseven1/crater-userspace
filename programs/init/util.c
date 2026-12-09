@@ -1,5 +1,15 @@
 #include "init.h"
 
+void* memcpy(void* dest, const void* src, size_t count) {
+	uint8_t* d = dest;
+	const uint8_t* s = src;
+
+	while (count--)
+		*d++ = *s++;
+
+	return dest;
+}
+
 long syscall(unsigned long nr, long rdi, long rsi, long rdx, long r10, long r8, long r9) {
 	long ret;
 	register long r10_ __asm__("r10") = r10;
@@ -17,11 +27,11 @@ long sched_yeild(void) {
 }
 
 long read(int fd, void* buf, size_t len) {
-	return syscall(2, fd, (long)buf, len, 0, 0, 0);
+	return syscall(4, fd, (long)buf, len, 0, 0, 0);
 }
 
 long write(int fd, const void* buf, size_t len) {
-	return syscall(4, fd, (long)buf, len, 0, 0, 0);
+	return syscall(7, fd, (long)buf, len, 0, 0, 0);
 }
 
 size_t strlen(const char* str) {
@@ -125,6 +135,42 @@ int _strtoll(const char* str, unsigned int base, long long* res) {
 		if (tmp > (unsigned long long)LLONG_MAX)
 			return -ERANGE;
 		*res = (long long)tmp;
+	}
+
+	return 0;
+}
+
+int ulltostr(char* dest, unsigned long long x, unsigned int base, size_t dsize) {
+	if (dsize == 0)
+		return -EOVERFLOW;
+	*dest = '\0';
+	if (dsize == 1)
+		return -EOVERFLOW;
+	const char* digits = "0123456789abcdef";
+	if (base < 2 || base > __builtin_strlen(digits))
+		return -EINVAL;
+
+	/* Do the actual conversion */
+	char* d = dest;
+	do {
+		if (dsize == 1)
+			break;
+		*d++ = digits[x % base];
+		x /= base;
+		dsize--;
+	} while (x);
+	*d = '\0';
+
+	/* Make sure the conversion wasn't cut off by dsize */
+	if (x)
+		return -EOVERFLOW;
+
+	/* Now reverse the string */
+	d--;
+	while (dest < d) {
+		char tmp = *dest;
+		*dest++ = *d;
+		*d-- = tmp;
 	}
 
 	return 0;

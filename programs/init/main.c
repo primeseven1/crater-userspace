@@ -49,18 +49,25 @@ int main(void) {
 				const char* gotit = "You got it\n";
 				write(1, gotit, __builtin_strlen(gotit));
 				break;
-			} else if (num > random) {
+			}
+
+			if (retries-- == 0) {
+				char buf[128] = "you failed, the number was ";
+				size_t len = strlen(buf);
+				ulltostr(buf + len, random, 10, sizeof(buf) - len);
+				len = strlen(buf);
+				buf[len] = '\n';
+				buf[len + 1] = '\0';
+				write(1, buf, len + 1);
+				break;
+			}
+
+			if (num > random) {
 				const char* less = "The number is less\nTry again: ";
 				write(1, less, __builtin_strlen(less));
 			} else {
 				const char* more = "The number is more\nTry again: ";
 				write(1, more, __builtin_strlen(more));
-			}
-
-			if (retries-- == 0) {
-				const char* failed = "you failed, exiting...\n";
-				write(1, failed, __builtin_strlen(failed));
-				return 1;
 			}
 		}
 	}
